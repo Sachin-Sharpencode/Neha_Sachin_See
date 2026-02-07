@@ -133,31 +133,63 @@ button {
 
 <script>
 function sayYes() {
-    document.getElementById("buttons").style.display = "none";
     const res = document.getElementById("response");
+    const btns = document.getElementById("buttons");
+
+    btns.style.display = "none";
     res.style.display = "block";
+
     res.innerHTML = `
         I promise this won’t be dramatic love.<br>
         It will be steady love.<br><br>
         Not loud.<br>
         Not childish.<br>
         Just consistent.<br><br>
-        And I’ll choose you — calmly, every day. 💙
+        And I’ll choose you — calmly, every day. 💙<br><br>
+
+        <button onclick="goBack()" style="
+            margin-top:15px;
+            padding:8px 16px;
+            border-radius:20px;
+            border:none;
+            background:#ffffff22;
+            color:white;
+            cursor:pointer;
+        ">Go Back</button>
     `;
 }
 
 function letsTalk() {
-    document.getElementById("buttons").style.display = "none";
     const res = document.getElementById("response");
+    const btns = document.getElementById("buttons");
+
+    btns.style.display = "none";
     res.style.display = "block";
+
     res.innerHTML = `
         That’s okay.<br><br>
         I’m not here to pressure you.<br>
         I just wanted to be honest.<br><br>
-        Whatever we build — we build it together. 💙
+        Whatever we build — we build it together. 💙<br><br>
+
+        <button onclick="goBack()" style="
+            margin-top:15px;
+            padding:8px 16px;
+            border-radius:20px;
+            border:none;
+            background:#ffffff22;
+            color:white;
+            cursor:pointer;
+        ">Go Back</button>
     `;
 }
+
+function goBack() {
+    document.getElementById("response").style.display = "none";
+    document.getElementById("buttons").style.display = "block";
+}
 </script>
+
 
 </body>
 </html>
