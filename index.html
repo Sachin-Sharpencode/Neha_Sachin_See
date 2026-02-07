@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Neha 💙</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.card {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+    padding: 35px 25px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation: fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: clamp(22px, 6vw, 28px);
+    margin-bottom: 20px;
+}
+
+.message {
+    font-size: clamp(15px, 4vw, 16px);
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    animation-delay: 1s;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 22px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    margin-right: 10px;
+    transition: 0.3s ease;
+}
+
+.yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+.yesBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255,77,109,0.4);
+}
+
+.talkBtn {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+}
+
+.talkBtn:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.hidden {
+    display: none;
+    margin-top: 25px;
+    font-size: 15px;
+    animation: fadeIn 1.5s forwards;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Neha 💙</h1>
+
+    <div class="message">
+        Tumne kabhi kaha tha…<br>
+        “Mujhe kabhi chhod kar nahi jaana.”<br><br>
+
+        Main sach bolu?<br>
+        Main kahin jaane ka plan nahi bana raha.<br><br>
+
+        Mujhe jo feel hota hai tumhare saath,<br>
+        woh normal nahi hai.<br>
+        Woh intentional hai.<br>
+        Woh real hai.<br><br>
+
+        Main rush nahi karna chahta.<br>
+        Bas clarity chahta hoon.<br><br>
+
+        <b>Neha…<br>
+        Will you be mine — properly, seriously?</b>
+    </div>
+
+    <div id="buttons" style="opacity:0; animation: fadeIn 2s forwards; animation-delay:3s;">
+        <button class="yesBtn" onclick="sayYes()">Yes 💗</button>
+        <button class="talkBtn" onclick="letsTalk()">Let’s talk 💬</button>
+    </div>
+
+    <div id="response" class="hidden"></div>
+
+</div>
+
+<script>
+function sayYes() {
+    document.getElementById("buttons").style.display = "none";
+    const res = document.getElementById("response");
+    res.style.display = "block";
+    res.innerHTML = `
+        I promise this won’t be dramatic love.<br>
+        It will be steady love.<br><br>
+        Not loud.<br>
+        Not childish.<br>
+        Just consistent.<br><br>
+        And I’ll choose you — calmly, every day. 💙
+    `;
+}
+
+function letsTalk() {
+    document.getElementById("buttons").style.display = "none";
+    const res = document.getElementById("response");
+    res.style.display = "block";
+    res.innerHTML = `
+        That’s okay.<br><br>
+        I’m not here to pressure you.<br>
+        I just wanted to be honest.<br><br>
+        Whatever we build — we build it together. 💙
+    `;
+}
+</script>
+
+</body>
+</html>
