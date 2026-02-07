@@ -10,8 +10,12 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
     margin: 0;
+    padding: 0;
+}
+
+body {
     min-height: 100vh;
     background: linear-gradient(135deg, #141e30, #243b55);
     display: flex;
@@ -20,19 +24,22 @@ body {
     font-family: 'Segoe UI', sans-serif;
     color: white;
     padding: 20px;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto; /* allow vertical scroll */
 }
 
+/* Card Container */
 .card {
     width: 100%;
     max-width: 420px;
     text-align: center;
     background: rgba(255,255,255,0.06);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
     padding: 35px 25px;
     border-radius: 20px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-    animation: fadeUp 1.5s ease;
+    animation: fadeUp 1.2s ease;
+    margin: auto;
 }
 
 @keyframes fadeUp {
@@ -45,6 +52,7 @@ h1 {
     margin-bottom: 20px;
 }
 
+/* Message */
 .message {
     font-size: clamp(15px, 4vw, 16px);
     line-height: 1.8;
@@ -57,17 +65,29 @@ h1 {
     to { opacity: 1; }
 }
 
-button {
+/* Button Container */
+#buttons {
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    animation-delay: 3s;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     margin-top: 25px;
-    padding: 12px 22px;
+}
+
+/* Buttons */
+button {
+    padding: 12px 20px;
     border-radius: 30px;
     border: none;
     cursor: pointer;
     font-size: 15px;
-    margin-right: 10px;
-    transition: 0.3s ease;
+    transition: all 0.3s ease;
+    width: 100%;
 }
 
+/* Yes Button */
 .yesBtn {
     background: #ff4d6d;
     color: white;
@@ -78,6 +98,7 @@ button {
     box-shadow: 0 10px 25px rgba(255,77,109,0.4);
 }
 
+/* Talk Button */
 .talkBtn {
     background: transparent;
     border: 1px solid white;
@@ -88,13 +109,35 @@ button {
     background: rgba(255,255,255,0.1);
 }
 
+/* Response Section */
 .hidden {
     display: none;
     margin-top: 25px;
-    font-size: 15px;
+    font-size: clamp(14px, 4vw, 15px);
     animation: fadeIn 1.5s forwards;
 }
+
+/* Back Button inside response */
+.hidden button {
+    margin-top: 15px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: none;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+    body {
+        align-items: flex-start;
+        padding-top: 40px;
+    }
+
+    .card {
+        padding: 30px 20px;
+    }
+}
 </style>
+
 </head>
 
 <body>
